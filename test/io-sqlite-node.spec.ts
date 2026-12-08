@@ -8,12 +8,15 @@ import { existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { hip } from '@rljson/hash';
+import { IoDbNameMapping } from '@rljson/io';
 import { exampleTableCfg, TableCfg } from '@rljson/rljson';
 
-import { IoSqliteNode } from '../src/io-sqlite-node';
+import { HASHES_PER_QUERY, IoSqliteNode } from '../src/io-sqlite-node';
 import { randomDbName } from '../src/random-db-name';
+import { SqlStatements } from '../src/sql-statements';
 
 
 describe('IoSqlLiteNode', () => {
@@ -214,6 +217,142 @@ describe('IoSqlLiteNode', () => {
       expect(rows.length).toBe(
         (dumped['tableCfgs']._data as unknown[]).length,
       );
+    });
+  });
+
+  // A tree is read a level at a time, by its hashes. One `readRows` per hash
+  // was thousands of queries in a row on a large folder, and a peer reading
+  // over a socket found no batch read and sent one request per hash.
+  describe('readRowsByHashes', () => {
+    it(`asks for ${HASHES_PER_QUERY} hashes per query`, async () => {
+      await sVN.createOrExtendTable({
+        tableCfg: exampleTableCfg({ key: 'tableA' }),
+      });
+      const count = 2 * HASHES_PER_QUERY + 1;
+      const rows = Array.from({ length: count }, (_, i) =>
+        hip({ a: `row ${i}`, b: i }),
+      );
+      await sVN.write({
+        data: { tableA: { _type: 'components', _data: rows } },
+      });
+      const hashes = rows.map((row) => row._hash as string);
+
+      const prepare = vi.spyOn(sVN.db, 'prepare');
+      const result = await sVN.readRowsByHashes({
+        table: 'tableA',
+        hashes: [...hashes, 'missingHash', hashes[0]],
+      });
+      const queries = prepare.mock.calls.filter(([sql]) =>
+        sql.includes(' IN ('),
+      );
+      prepare.mockRestore();
+
+      expect(queries).toHaveLength(3);
+      const read = result['tableA']._data as Array<{ _hash: string; b: number }>;
+      expect(read.map((row) => row._hash).sort()).toEqual([...hashes].sort());
+      expect(read.find((row) => row._hash === hashes[7])?.b).toBe(7);
+    });
+  });
+
+  // Every read asks for the table configs, most reads twice. Reading and
+  // parsing the whole tableCfgs table each time made a read cost four to six
+  // times its own query, and DatabaseSync blocks the event loop meanwhile: a
+  // caller reading thousands of rows one by one stopped answering for seconds
+  // at a time. So they are kept until they change — and every way they can
+  // change must be seen.
+  describe('rawTableCfgs', () => {
+    const keys = async (io: IoSqliteNode) =>
+      (await io.rawTableCfgs()).map((cfg) => cfg.key);
+
+    it('reads the tableCfgs table once until a table changes', async () => {
+      await sVN.createOrExtendTable({
+        tableCfg: exampleTableCfg({ key: 'tableA' }),
+      });
+      const tableCfgsSql = new SqlStatements().tableCfgs;
+      const prepare = vi.spyOn(sVN.db, 'prepare');
+      const reads = () =>
+        prepare.mock.calls.filter(([sql]) => sql === tableCfgsSql).length;
+
+      await sVN.readRows({ table: 'tableA', where: {} });
+      await sVN.readRows({ table: 'tableA', where: {} });
+      expect(reads()).toBe(1);
+
+      await sVN.createOrExtendTable({
+        tableCfg: exampleTableCfg({ key: 'tableB' }),
+      });
+      await sVN.readRows({ table: 'tableA', where: {} });
+      expect(reads()).toBe(2);
+      prepare.mockRestore();
+    });
+
+    it('sees a table this instance creates or extends', async () => {
+      await sVN.rawTableCfgs();
+      const tableCfg = exampleTableCfg({ key: 'tableA' });
+      await sVN.createOrExtendTable({ tableCfg });
+      expect(await keys(sVN)).toContain('tableA');
+
+      await sVN.createOrExtendTable({
+        tableCfg: {
+          ...tableCfg,
+          columns: [
+            ...tableCfg.columns,
+            { key: 'c', titleShort: 'C', titleLong: 'Column C', type: 'string' },
+          ],
+        },
+      });
+      const widest = Math.max(
+        ...(await sVN.rawTableCfgs())
+          .filter((cfg) => cfg.key === 'tableA')
+          .map((cfg) => cfg.columns.length),
+      );
+      expect(widest).toBe(tableCfg.columns.length + 1);
+    });
+
+    it('sees a table another connection to the same file created', async () => {
+      const file = join(tmpdir(), `shared-${randomDbName()}`);
+      const first = new IoSqliteNode();
+      first.dbFileName = file;
+      await first.init();
+      const second = new IoSqliteNode();
+      second.dbFileName = file;
+      await second.init();
+      expect(await keys(first)).not.toContain('tableB');
+
+      await second.createOrExtendTable({
+        tableCfg: exampleTableCfg({ key: 'tableB' }),
+      });
+      expect(await keys(first)).toContain('tableB');
+
+      await first.close();
+      await second.close();
+      rmSync(file, { force: true });
+    });
+
+    it('sees table configs written or executed into the file', async () => {
+      expect(await keys(sVN)).not.toContain('tableC');
+      await sVN.write({
+        data: {
+          tableCfgs: {
+            _type: 'tableCfgs',
+            _data: [exampleTableCfg({ key: 'tableC' })],
+          },
+        },
+      });
+      expect(await keys(sVN)).toContain('tableC');
+
+      const map = new IoDbNameMapping();
+      await sVN.execute(
+        `DELETE FROM ${map.addTableSuffix('tableCfgs')} ` +
+          `WHERE ${map.addColumnSuffix('key')} = 'tableC'`,
+      );
+      expect(await keys(sVN)).not.toContain('tableC');
+    });
+
+    it('hands each caller a list of its own', async () => {
+      const first = await sVN.rawTableCfgs();
+      const count = first.length;
+      first.length = 0;
+      expect(await sVN.rawTableCfgs()).toHaveLength(count);
     });
   });
 
