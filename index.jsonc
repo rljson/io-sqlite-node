@@ -13,7 +13,7 @@
 
   // 1-3 bullet points: the problem space.
   "domain": [
-    "persistent Io in a SQLite file: open/create, delete, raw SQL (execute)",
+    "persistent Io in a SQLite file: open/create, delete, raw SQL (execute), batch reads by hash (readRowsByHashes)",
     "Rljson tables and tableCfgs as SQL tables (SqlStatements, IoDbNameMapping)",
     "io conformance suite"
   ],
