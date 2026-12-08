@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+### Reading many rows no longer blocks for seconds
+
+- **`readRowsByHashes`**: the optional batch read of `Io`, a few hundred
+  hashes to a query (`HASHES_PER_QUERY`). A tree read a level at a time was
+  one `readRows` per hash: 4 000 hashes took 0.5 to 1.6 s of synchronous
+  queries, during which `DatabaseSync` blocks the event loop; now 8 to 13 ms.
+  A peer reading this Io over a socket gets a batch read to ask for, instead
+  of one request per hash. The batch tests of the io conformance suite run
+  here now instead of being skipped.
+- **The table configs are kept until they change.** Every read asked for them,
+  most reads twice, and each time the whole tableCfgs table was read and
+  parsed: a single read cost 0.41 ms with five tables, 0.09 ms now. Creating
+  or extending a table, writing into the tableCfgs table or executing SQL that
+  is no SELECT forgets them; so does a commit of another connection to the
+  same file (`PRAGMA data_version`).
+
+## [1.0.14]
+
 ### Built on the newest `@rljson` packages
 
 - `@rljson/io` and `@rljson/rljson` are the newest
@@ -9,6 +27,8 @@
   this package gets one copy of each.
 - `pnpm run lint` type-checks first (`tsc --noEmit`): a type error fails
   the lint, and with it the commit check.
+
+## [1.0.12]
 
 ### The rljson DNA 0.4.0: docs language first, no prompts hook
 

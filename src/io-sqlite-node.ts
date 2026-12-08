@@ -21,10 +21,17 @@ import {
 import { mkdirSync } from 'node:fs';
 import { unlink } from 'node:fs/promises';
 import { dirname, isAbsolute } from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
+import { DatabaseSync, StatementSync } from 'node:sqlite';
 
 import { randomDbName } from './random-db-name.ts';
 import { SqlStatements } from './sql-statements.ts';
+
+/**
+ * How many hashes one query of {@link IoSqliteNode.readRowsByHashes} asks for.
+ * Far below SQLite's limit on bound parameters, and a tree level of thousands
+ * still takes only a few queries.
+ */
+export const HASHES_PER_QUERY = 500;
 
 export class IoSqliteNode implements Io {
   private _ioTools!: IoTools;
@@ -35,6 +42,11 @@ export class IoSqliteNode implements Io {
   private _dbFileName: string | undefined;
   private _undeletedFile: string | undefined;
   private _writeQueue: Promise<void> = Promise.resolve();
+  // The table configs as `rawTableCfgs` last read them, `undefined` once they
+  // may have changed; and the file's `data_version` at that read.
+  private _tableCfgs: TableCfg[] | undefined;
+  private _tableCfgsVersion = 0;
+  private _dataVersion: StatementSync | undefined;
   constructor() {
     this._sql = new SqlStatements();
   }
@@ -97,17 +109,32 @@ export class IoSqliteNode implements Io {
     return this._createOrExtendTable(request);
   }
 
+  // The table configs are kept until they change. Every read asks for them,
+  // most reads twice: `readRows` checks the table and its columns, then parses
+  // its rows. Reading and parsing the whole tableCfgs table each time cost
+  // four to six times the read's own query — 0.41 instead of 0.09 ms with five
+  // tables, 0.66 instead of 0.11 ms with sixty — and DatabaseSync blocks the
+  // event loop meanwhile, so a caller reading thousands of rows one by one
+  // stopped answering for seconds at a time.
+  //
+  // They change when this instance creates or extends a table, writes into the
+  // tableCfgs table or executes SQL that is no SELECT: each of these forgets
+  // them. Another connection to the same file may change them, too; SQLite's
+  // `data_version` changes whenever another connection commits.
   async rawTableCfgs(): Promise<TableCfg[]> {
-    const tableCfg = IoTools.tableCfgsTableCfg;
-    const resultSet = this.db.prepare(this._sql.tableCfgs).all();
-
-    const rowArray: Json[] = [];
-    for (const row of resultSet) {
-      rowArray.push(row as unknown as Json);
+    const version = Number(this._dataVersion!.get()!['data_version']);
+    if (this._tableCfgs === undefined || version !== this._tableCfgsVersion) {
+      const resultSet = this.db.prepare(this._sql.tableCfgs).all();
+      this._tableCfgs = this._parseData(
+        resultSet as Json[],
+        IoTools.tableCfgsTableCfg,
+      ) as TableCfg[];
+      this._tableCfgsVersion = version;
     }
 
-    const parsedReturnValue = this._parseData(rowArray, tableCfg);
-    return parsedReturnValue as TableCfg[];
+    // A list of its own, so a caller that sorts or extends it changes no
+    // other caller's.
+    return [...this._tableCfgs];
   }
 
   // A single connection cannot hold two transactions, and `_write` wraps its
@@ -138,6 +165,43 @@ export class IoSqliteNode implements Io {
     return this._readRows(request);
   }
 
+  // The rows of many hashes, a few hundred to a query. A tree is read a level
+  // at a time, by its hashes. Without this, every hash of a level was a
+  // `readRows` of its own: locally thousands of queries one after the other,
+  // during which DatabaseSync blocks the event loop; and a peer reading this
+  // Io over a socket found no batch read to ask for, so it sent one request
+  // per hash.
+  async readRowsByHashes(request: {
+    table: string;
+    hashes: string[];
+  }): Promise<Rljson> {
+    await this._ioTools.throwWhenTableDoesNotExist(request.table);
+    const tableCfg = await this._ioTools.tableCfg(request.table);
+    const tableKeyWithSuffix = this._map.addTableSuffix(request.table);
+    const hashColumn = this._map.addColumnSuffix('_hash');
+
+    const hashes = [...new Set(request.hashes)];
+    const found: Json[] = [];
+    for (let start = 0; start < hashes.length; start += HASHES_PER_QUERY) {
+      const chunk = hashes.slice(start, start + HASHES_PER_QUERY);
+      const placeholders = chunk.map(() => '?').join(', ');
+      const resultSet = this.db
+        .prepare(
+          `SELECT * FROM ${tableKeyWithSuffix} ` +
+            `WHERE ${hashColumn} IN (${placeholders})`,
+        )
+        .all(...chunk);
+      for (const row of resultSet) found.push(row as Json);
+    }
+
+    const table: RljsonTable<any, any> = {
+      _data: this._parseData(found, tableCfg),
+      _type: tableCfg.type,
+    };
+    this._ioTools.sortTableDataAndUpdateHash(table);
+    return { [request.table]: table } as Rljson;
+  }
+
   async rowCount(table: string): Promise<number> {
     await this._ioTools.throwWhenTableDoesNotExist(table);
     const resultSet = this.db.prepare(this._sql.rowCount(table)).all();
@@ -154,6 +218,8 @@ export class IoSqliteNode implements Io {
       if (sql.trim().toUpperCase().startsWith('SELECT')) {
         return stmt.all();
       } else {
+        // Any statement may change the table configs.
+        this._tableCfgs = undefined;
         return stmt.run();
       }
     } catch (error) {
@@ -206,6 +272,8 @@ export class IoSqliteNode implements Io {
       this._persistence = true;
     }
 
+    this._tableCfgs = undefined;
+    this._dataVersion = this.db.prepare('PRAGMA data_version');
     this._isOpen = true;
     return this._persistence ? this._dbFileName! : 'in-memory';
   }
@@ -496,6 +564,9 @@ export class IoSqliteNode implements Io {
       if (!committed) {
         this.db.exec('ROLLBACK');
       }
+      if (IoTools.tableCfgsTableCfg.key in hashedData) {
+        this._tableCfgs = undefined;
+      }
     }
 
     /* v8 ignore next -- @preserve */
@@ -627,6 +698,7 @@ export class IoSqliteNode implements Io {
     );
 
     this.db.prepare(this._sql.insertTableCfg()).run(...(values as any[]));
+    this._tableCfgs = undefined;
   }
 
   private async _extendTable(newTableCfg: TableCfg): Promise<void> {
