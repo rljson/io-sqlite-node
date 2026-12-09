@@ -1,5 +1,5 @@
 {
-  "_hash": "dBFECc7GRh-vrkpouyUTCy",
+  "_hash": "NW-7mu7oYfVJacZO6z7eI6",
   "tableCfgs": {
     "_type": "tableCfgs",
     "_data": [
@@ -51,9 +51,16 @@
             "titleShort": "ID",
             "titleLong": "Revision ID",
             "_hash": "gwBBBa7SXFx2Zfz00JYdCR"
+          },
+          {
+            "key": "version",
+            "type": "number",
+            "titleShort": "Version",
+            "titleLong": "Version of the Successor",
+            "_hash": "F9IWPhjhxgiykuTKT1PQcQ"
           }
         ],
-        "_hash": "KFWwSAaR3bnqCwesHeAN4k"
+        "_hash": "3jMNQF8AdmNf70p5EzERqL"
       },
       {
         "_hash": "jERNpYntKnsV66yxoS2xOg",
@@ -124,12 +131,12 @@
       }
     ],
     "_tableCfg": "jERNpYntKnsV66yxoS2xOg",
-    "_hash": "6iuL4dWHnsKqfvyAdVizTC"
+    "_hash": "FwWNRmdIzzkG64ur-n52vw"
   },
   "revisions": {
     "_type": "revisions",
     "_data": [],
-    "_tableCfg": "KFWwSAaR3bnqCwesHeAN4k",
-    "_hash": "n0CtU753RpXZnGRTftbONY"
+    "_tableCfg": "3jMNQF8AdmNf70p5EzERqL",
+    "_hash": "aXp4WQaNnKVO9n3bRHXgin"
   }
 }

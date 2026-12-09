@@ -1,8 +1,67 @@
 {
-  "_hash": "jCVJ-MgFPeGVfx3r5tw307",
+  "_hash": "jEW2zeVVw5MDDNSWc0Fp53",
   "tableCfgs": {
     "_type": "tableCfgs",
     "_data": [
+      {
+        "key": "revisions",
+        "type": "revisions",
+        "isHead": true,
+        "isRoot": true,
+        "isShared": false,
+        "columns": [
+          {
+            "key": "_hash",
+            "type": "string",
+            "titleShort": "Hash",
+            "titleLong": "Row Hash",
+            "_hash": "2QxgcOKzL6zsVCo9Yi_5Ke"
+          },
+          {
+            "key": "table",
+            "type": "string",
+            "titleShort": "Table",
+            "titleLong": "Table Key",
+            "_hash": "dxePvdUNnwg2TdHEAPlzcL"
+          },
+          {
+            "key": "predecessor",
+            "type": "string",
+            "titleShort": "Predecessor",
+            "titleLong": "Predecessor Revision Hash",
+            "_hash": "DX2BPCXbaK-WFn4Oy9hYjg"
+          },
+          {
+            "key": "successor",
+            "type": "string",
+            "titleShort": "Successor",
+            "titleLong": "Successor Revision Hash",
+            "_hash": "w-IMk9JjuBkgt88ddVGV7B"
+          },
+          {
+            "key": "timestamp",
+            "type": "number",
+            "titleShort": "Timestamp",
+            "titleLong": "Revision Timestamp",
+            "_hash": "G9EloAJ1OVidMrffwSVrLt"
+          },
+          {
+            "key": "id",
+            "type": "string",
+            "titleShort": "ID",
+            "titleLong": "Revision ID",
+            "_hash": "gwBBBa7SXFx2Zfz00JYdCR"
+          },
+          {
+            "key": "version",
+            "type": "number",
+            "titleShort": "Version",
+            "titleLong": "Version of the Successor",
+            "_hash": "F9IWPhjhxgiykuTKT1PQcQ"
+          }
+        ],
+        "_hash": "3jMNQF8AdmNf70p5EzERqL"
+      },
       {
         "key": "table1",
         "columns": [
@@ -64,58 +123,6 @@
         "isRoot": true,
         "isShared": false,
         "_hash": "IyN6yPSBO7ACRpYiYb0BIm"
-      },
-      {
-        "key": "revisions",
-        "type": "revisions",
-        "isHead": true,
-        "isRoot": true,
-        "isShared": false,
-        "columns": [
-          {
-            "key": "_hash",
-            "type": "string",
-            "titleShort": "Hash",
-            "titleLong": "Row Hash",
-            "_hash": "2QxgcOKzL6zsVCo9Yi_5Ke"
-          },
-          {
-            "key": "table",
-            "type": "string",
-            "titleShort": "Table",
-            "titleLong": "Table Key",
-            "_hash": "dxePvdUNnwg2TdHEAPlzcL"
-          },
-          {
-            "key": "predecessor",
-            "type": "string",
-            "titleShort": "Predecessor",
-            "titleLong": "Predecessor Revision Hash",
-            "_hash": "DX2BPCXbaK-WFn4Oy9hYjg"
-          },
-          {
-            "key": "successor",
-            "type": "string",
-            "titleShort": "Successor",
-            "titleLong": "Successor Revision Hash",
-            "_hash": "w-IMk9JjuBkgt88ddVGV7B"
-          },
-          {
-            "key": "timestamp",
-            "type": "number",
-            "titleShort": "Timestamp",
-            "titleLong": "Revision Timestamp",
-            "_hash": "G9EloAJ1OVidMrffwSVrLt"
-          },
-          {
-            "key": "id",
-            "type": "string",
-            "titleShort": "ID",
-            "titleLong": "Revision ID",
-            "_hash": "gwBBBa7SXFx2Zfz00JYdCR"
-          }
-        ],
-        "_hash": "KFWwSAaR3bnqCwesHeAN4k"
       },
       {
         "_hash": "jERNpYntKnsV66yxoS2xOg",
@@ -186,13 +193,13 @@
       }
     ],
     "_tableCfg": "jERNpYntKnsV66yxoS2xOg",
-    "_hash": "4LOYQDRCXLGZW5PjXbLNgC"
+    "_hash": "Fgy4qVFS_7FJ81UEy4FSY4"
   },
   "revisions": {
     "_type": "revisions",
     "_data": [],
-    "_tableCfg": "KFWwSAaR3bnqCwesHeAN4k",
-    "_hash": "n0CtU753RpXZnGRTftbONY"
+    "_tableCfg": "3jMNQF8AdmNf70p5EzERqL",
+    "_hash": "aXp4WQaNnKVO9n3bRHXgin"
   },
   "table1": {
     "_type": "components",

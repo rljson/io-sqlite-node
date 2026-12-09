@@ -50,9 +50,16 @@
             "titleShort": "ID",
             "titleLong": "Revision ID",
             "_hash": "gwBBBa7SXFx2Zfz00JYdCR"
+          },
+          {
+            "key": "version",
+            "type": "number",
+            "titleShort": "Version",
+            "titleLong": "Version of the Successor",
+            "_hash": "F9IWPhjhxgiykuTKT1PQcQ"
           }
         ],
-        "_hash": "KFWwSAaR3bnqCwesHeAN4k"
+        "_hash": "3jMNQF8AdmNf70p5EzERqL"
       },
       {
         "_hash": "jERNpYntKnsV66yxoS2xOg",
@@ -123,6 +130,6 @@
       }
     ],
     "_tableCfg": "jERNpYntKnsV66yxoS2xOg",
-    "_hash": "6iuL4dWHnsKqfvyAdVizTC"
+    "_hash": "FwWNRmdIzzkG64ur-n52vw"
   }
 }

@@ -31,6 +31,8 @@
     },
 
     // "<repo-b>": "why / API"
-    "usedBy": {}
+    "usedBy": {
+      "uploader": "IoSqliteNode: the local store of an uploader in its data folder"
+    }
   }
 }
