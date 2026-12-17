@@ -349,41 +349,41 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@ggdna/dna-blog@0.6.0':
-    resolution: {integrity: sha512-75ZOkOt1A2uxuj6m75sL6wfL7oAERf/TomyJeIlMNtLoWJUeRthOPIHN70I5b/rMlIGDxxtspTo3je2UARevxA==}
-    engines: {node: '>=22'}
-
-  '@ggdna/dna-clean-code@0.6.2':
-    resolution: {integrity: sha512-+ZgJrhhEKhlOZ9zVumkdUwDRtC4CEG5JqrlmEqI8sTKKVzvvE14uNAiuMykBR3Rv03CA5iiJYAtiDjzA+L1OYQ==}
+  '@ggdna/dna-blog@0.6.1':
+    resolution: {integrity: sha512-FW9NhoO/EzHT2l7HEWjCaFO22Pu3QSmUe+5RuCxAEULFV6wjhyN+Az0ur0AC85UFRQDfEgYjr14gggmRAiaeGQ==}
     engines: {node: '>=24'}
 
-  '@ggdna/dna-gg@2.2.0':
-    resolution: {integrity: sha512-E5vSOn4cDqrfjWu/bSPLdqpFiaEVt594To1H+l9rVbOHjBKMNEL6raVaF7qDHgWMvkV6uC6LD/y2K6LxDM36UQ==}
+  '@ggdna/dna-clean-code@0.6.3':
+    resolution: {integrity: sha512-QRGMh5llq2zBOG7pcdsaNV+FF8yIq0uf2e3TCrfK99+VaGPNwAWF2zZOQHQSLamwqpEQm/hFPoSsViAd2s/aaw==}
+    engines: {node: '>=24'}
+
+  '@ggdna/dna-gg@2.4.2':
+    resolution: {integrity: sha512-g5d8RWN/LzH7xwviBTOUueG5DL5jAUpcx3dWKvgqCzNyWcNyMIeyusMrXScUOF4+C/5cKIMvpFGO3Nal6EtGZQ==}
     engines: {node: '>=26'}
 
-  '@ggdna/dna-github@0.3.0':
-    resolution: {integrity: sha512-QzNw45UnVHOeldmRn6X7GwvQhUlbTTO6ABOwGa2uYtwkiJGWhYmL1c+xufCu6Ie8Sdz/Me3ZiZYEN+a3wFD4nA==}
-    engines: {node: '>=22'}
+  '@ggdna/dna-github@0.3.1':
+    resolution: {integrity: sha512-uaAHhwgOQ7YI1kJYKQKNXsl7mcTTvAbx69RDm7vxkg9y1dLGBvKbZ6Ly92w73ltrqhZ1FOuqu3zTHcPdXUqNvw==}
+    engines: {node: '>=24'}
 
-  '@ggdna/dna-guides@0.4.0':
-    resolution: {integrity: sha512-2JrZJ7eP5VJIVz4Zl22ZLNeOvvPqlHPkTXTuyAgjNRu2m8yglQwecO5doKbyDAfxWI9CxYvndk+Rs45NAFlgcA==}
-    engines: {node: '>=22'}
+  '@ggdna/dna-guides@0.4.1':
+    resolution: {integrity: sha512-pUJt/SsJ7U3Do9Yr3jjOCn5ut2GiqcAZl4X9++8VbmL+4EmyWadTpU1HaPsEJTS28SbQshO8VS4OPD10EXtCrQ==}
+    engines: {node: '>=24'}
 
-  '@ggdna/dna-index@0.4.0':
-    resolution: {integrity: sha512-uMqVsYBfyepPzb/MmX46+f2G3gGNGDUCy3HOKfSzw6n+JrWsQZ3gO3X1YDb3p6n2GqubedUjs0CHRN+OxnLq1w==}
-    engines: {node: '>=22'}
+  '@ggdna/dna-index@0.4.1':
+    resolution: {integrity: sha512-odfphE+0SOlvFi+rwzaxN16zd0rytblChufUj0LI4dnCivyAtstIDShvzpfrwxr4l3PXGMEOEcwBGFbTSEzkzA==}
+    engines: {node: '>=24'}
 
-  '@ggdna/dna-install@0.5.0':
-    resolution: {integrity: sha512-/lRM1QkjS8e6CKdWEoIiVzRTNq+LrsZBqqpU2j5vf/bKI2f5abQNIqFh27w5/LCPJCKvEPe1T6j+A0JIFmMgVQ==}
-    engines: {node: '>=22'}
+  '@ggdna/dna-install@0.5.1':
+    resolution: {integrity: sha512-WfhKk+pnWHBvYh6Ewsn/dZmQs8sUpaCqJI4dx6qvzkqTDvQA/NArynkyTVi9Po08Cjef3oCnH1P219VlM+gOAg==}
+    engines: {node: '>=24'}
 
-  '@ggdna/dna-readme@0.5.0':
-    resolution: {integrity: sha512-JTIIV3R17vrVLrhOCzZa0X+qWl7eFK28puD0y/r4EJplLgDaOAGBsVgezV/DtjYB+AwVCUdvdPpyh4Zyn/sxww==}
-    engines: {node: '>=22'}
+  '@ggdna/dna-readme@0.5.1':
+    resolution: {integrity: sha512-3ydjpGMxVeUS2lCKAN8mCJ9o/ooYkFaWsktt7Cmm8Y6fRNAY5Swn/Nhd70CQ9X+wHErCAbQGLGv2WbnrEDaZ+g==}
+    engines: {node: '>=24'}
 
-  '@ggdna/dna-translate@0.6.0':
-    resolution: {integrity: sha512-T97boeOVdeI3c/DuqxQhAFRFKVkXaf6uw/zqWdWppfwXaMhIrNY046+y2EjLC5p4dSMruGX1uyioPmRPPX+OOg==}
-    engines: {node: '>=22'}
+  '@ggdna/dna-translate@0.6.1':
+    resolution: {integrity: sha512-mCzMy/VjvsYcRBJx/6u0PPr8lTgBiBQmDb6xl0RY0sjIbLRUE+gtUPeHF9609Lakxal7+W4vLWze7yIOMS2EuQ==}
+    engines: {node: '>=24'}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -545,42 +545,36 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-arm64-musl@1.4.0':
     resolution: {integrity: sha512-m82cq/8eVjEwNHiqY50PWlMUH7H41PJVuj4B5i6oHjRLvst5uelqfE4ssd+pOcRW0bFn4cyzZ50gXimZghlwSg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@rolldown/binding-linux-ppc64-gnu@1.4.0':
     resolution: {integrity: sha512-PE0c4F0YSFEu8Ce0QnCoI63gtFQqT2WrJM2PGN3lcR0iXL6CNLMx9h2NrGf4nOWurIvjKBUx8SJ0ol11jNvj+Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-s390x-gnu@1.4.0':
     resolution: {integrity: sha512-dZdyz6Jopus+HPoGUnFu+y2zJoBdueWw+WV1B3nOaKi//sUnxp6gjLNYlb/srfPnFR/aSX4n3JbdhclzZgDRDA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-x64-gnu@1.4.0':
     resolution: {integrity: sha512-ORhO42q6+vHmpu9jns2WB3WoBYGLJLJYqtFJLRow0J+WqdGls0W6WTfYIPS6U0/j4JRzkcdH/KEAi1Pa83mcjQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-x64-musl@1.4.0':
     resolution: {integrity: sha512-7vfFdVAExGFf2Kh9RDJKtID/M/p/BDohXjWXHonANmFu+cPgYqpTFjsm7KgBkKnBo1LYcz4yTn1QISl+W9GGzw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@rolldown/binding-openharmony-arm64@1.4.0':
     resolution: {integrity: sha512-xR9cPk5OrPYlvVfbnI9VdomeeGweeuVAlcZ+KepplkhRkmG3+ySWW7tAvdPCfH0qXprZUSYUrK5zeGH8/YsyEw==}
@@ -660,79 +654,66 @@ packages:
     resolution: {integrity: sha512-Rn3n+FUk2J5VWx+ywrG/HGPTD9jXNbicRtTM11e/uorplArnXZYsVifnPPqNNP5BsO3roI4n8332ukpY/zN7rQ==}
     cpu: [arm]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm-musleabihf@4.55.1':
     resolution: {integrity: sha512-grPNWydeKtc1aEdrJDWk4opD7nFtQbMmV7769hiAaYyUKCT1faPRm2av8CX1YJsZ4TLAZcg9gTR1KvEzoLjXkg==}
     cpu: [arm]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-arm64-gnu@4.55.1':
     resolution: {integrity: sha512-a59mwd1k6x8tXKcUxSyISiquLwB5pX+fJW9TkWU46lCqD/GRDe9uDN31jrMmVP3feI3mhAdvcCClhV8V5MhJFQ==}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm64-musl@4.55.1':
     resolution: {integrity: sha512-puS1MEgWX5GsHSoiAsF0TYrpomdvkaXm0CofIMG5uVkP6IBV+ZO9xhC5YEN49nsgYo1DuuMquF9+7EDBVYu4uA==}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-loong64-gnu@4.55.1':
     resolution: {integrity: sha512-r3Wv40in+lTsULSb6nnoudVbARdOwb2u5fpeoOAZjFLznp6tDU8kd+GTHmJoqZ9lt6/Sys33KdIHUaQihFcu7g==}
     cpu: [loong64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-loong64-musl@4.55.1':
     resolution: {integrity: sha512-MR8c0+UxAlB22Fq4R+aQSPBayvYa3+9DrwG/i1TKQXFYEaoW3B5b/rkSRIypcZDdWjWnpcvxbNaAJDcSbJU3Lw==}
     cpu: [loong64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-ppc64-gnu@4.55.1':
     resolution: {integrity: sha512-3KhoECe1BRlSYpMTeVrD4sh2Pw2xgt4jzNSZIIPLFEsnQn9gAnZagW9+VqDqAHgm1Xc77LzJOo2LdigS5qZ+gw==}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-ppc64-musl@4.55.1':
     resolution: {integrity: sha512-ziR1OuZx0vdYZZ30vueNZTg73alF59DicYrPViG0NEgDVN8/Jl87zkAPu4u6VjZST2llgEUjaiNl9JM6HH1Vdw==}
     cpu: [ppc64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-riscv64-gnu@4.55.1':
     resolution: {integrity: sha512-uW0Y12ih2XJRERZ4jAfKamTyIHVMPQnTZcQjme2HMVDAHY4amf5u414OqNYC+x+LzRdRcnIG1YodLrrtA8xsxw==}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-riscv64-musl@4.55.1':
     resolution: {integrity: sha512-u9yZ0jUkOED1BFrqu3BwMQoixvGHGZ+JhJNkNKY/hyoEgOwlqKb62qu+7UjbPSHYjiVy8kKJHvXKv5coH4wDeg==}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-s390x-gnu@4.55.1':
     resolution: {integrity: sha512-/0PenBCmqM4ZUd0190j7J0UsQ/1nsi735iPRakO8iPciE7BQ495Y6msPzaOmvx0/pn+eJVVlZrNrSh4WSYLxNg==}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-gnu@4.55.1':
     resolution: {integrity: sha512-a8G4wiQxQG2BAvo+gU6XrReRRqj+pLS2NGXKm8io19goR+K8lw269eTrPkSdDTALwMmJp4th2Uh0D8J9bEV1vg==}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-musl@4.55.1':
     resolution: {integrity: sha512-bD+zjpFrMpP/hqkfEcnjXWHMw5BIghGisOKPj+2NaNDuVT+8Ds4mPf3XcPHuat1tz89WRL+1wbcxKY3WSbiT7w==}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-openbsd-x64@4.55.1':
     resolution: {integrity: sha512-eLXw0dOiqE4QmvikfQ6yjgkg/xDM+MdU9YJuP4ySTibXU0oAvnEWXt7UDJmD4UkYialMfOGFPJnIHSe/kdzPxg==}
@@ -1718,28 +1699,24 @@ packages:
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   lightningcss-linux-arm64-musl@1.33.0:
     resolution: {integrity: sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==}
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   lightningcss-linux-x64-gnu@1.33.0:
     resolution: {integrity: sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   lightningcss-linux-x64-musl@1.33.0:
     resolution: {integrity: sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   lightningcss-win32-arm64-msvc@1.33.0:
     resolution: {integrity: sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==}
@@ -2788,28 +2765,28 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@ggdna/dna-blog@0.6.0': {}
+  '@ggdna/dna-blog@0.6.1': {}
 
-  '@ggdna/dna-clean-code@0.6.2': {}
+  '@ggdna/dna-clean-code@0.6.3': {}
 
-  '@ggdna/dna-gg@2.2.0':
+  '@ggdna/dna-gg@2.4.2':
     dependencies:
-      '@ggdna/dna-clean-code': 0.6.2
-      '@ggdna/dna-github': 0.3.0
-      '@ggdna/dna-index': 0.4.0
-      '@ggdna/dna-install': 0.5.0
+      '@ggdna/dna-clean-code': 0.6.3
+      '@ggdna/dna-github': 0.3.1
+      '@ggdna/dna-index': 0.4.1
+      '@ggdna/dna-install': 0.5.1
 
-  '@ggdna/dna-github@0.3.0': {}
+  '@ggdna/dna-github@0.3.1': {}
 
-  '@ggdna/dna-guides@0.4.0': {}
+  '@ggdna/dna-guides@0.4.1': {}
 
-  '@ggdna/dna-index@0.4.0': {}
+  '@ggdna/dna-index@0.4.1': {}
 
-  '@ggdna/dna-install@0.5.0': {}
+  '@ggdna/dna-install@0.5.1': {}
 
-  '@ggdna/dna-readme@0.5.0': {}
+  '@ggdna/dna-readme@0.5.1': {}
 
-  '@ggdna/dna-translate@0.6.0': {}
+  '@ggdna/dna-translate@0.6.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -2925,14 +2902,14 @@ snapshots:
 
   '@rljson/dna-rljson@0.4.0':
     dependencies:
-      '@ggdna/dna-blog': 0.6.0
-      '@ggdna/dna-clean-code': 0.6.2
-      '@ggdna/dna-gg': 2.2.0
-      '@ggdna/dna-guides': 0.4.0
-      '@ggdna/dna-index': 0.4.0
-      '@ggdna/dna-install': 0.5.0
-      '@ggdna/dna-readme': 0.5.0
-      '@ggdna/dna-translate': 0.6.0
+      '@ggdna/dna-blog': 0.6.1
+      '@ggdna/dna-clean-code': 0.6.3
+      '@ggdna/dna-gg': 2.4.2
+      '@ggdna/dna-guides': 0.4.1
+      '@ggdna/dna-index': 0.4.1
+      '@ggdna/dna-install': 0.5.1
+      '@ggdna/dna-readme': 0.5.1
+      '@ggdna/dna-translate': 0.6.1
 
   '@rljson/hash@0.0.22':
     dependencies:
